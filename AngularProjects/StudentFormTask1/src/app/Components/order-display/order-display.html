@@ -1,0 +1,89 @@
+<div class="container-fluid h-100 p-0">
+
+
+    <div class="container my-3 ">
+        
+  <div class="d-flex justify-content-end mb-2">
+    <a [routerLink]="['/orders/form']" >Add Order</a>
+  </div>
+
+
+        <form [formGroup]="filterForm" class="mb-0">
+            <table class="table table-bordered-none table-lg mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Order Num</th>
+                        <th>Operation</th>
+                        <th>Attention Name</th>
+                        <th>Order Date</th>
+                        <th>Order Type</th>
+                        <th>Address Line 1</th>
+                        <th>State</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+
+                   
+                    <tr>
+                        <td>
+                            <input type="text" class="form-control form-control-sm m-2  shadow-none border-secondary"
+                                formControlName="orderNum" placeholder="Filter">
+                        </td>
+
+                        <td>
+                            <input type="text" class="form-control form-control-sm m-2 shadow-none border-secondary"
+                                formControlName="operation" placeholder="Filter">
+                        </td>
+
+                        <td>
+                            <input type="text" class="form-control form-control-sm m-2 shadow-none border-secondary"
+                                formControlName="attentionName" placeholder="Filter">
+                        </td>
+
+                        <td>
+                            <input type="text" class="form-control form-control-sm m-2 shadow-none border-secondary"
+                                formControlName="orderdate" placeholder="Filter">
+                        </td>
+
+                        <td>
+                            <input type="text" class="form-control form-control-sm m-2 shadow-none border-secondary"
+                                formControlName="ordertype" placeholder="Filter">
+                        </td>
+
+                        <td>
+                            <input type="text" class="form-control form-control-sm m-2 shadow-none border-secondary"
+                                formControlName="addressLine1" placeholder="Filter">
+                        </td>
+
+                        <td>
+                            <input type="text" class="form-control form-control-sm m-2 shadow-none border-secondary"
+                                formControlName="state" placeholder="Filter">
+                        </td>
+
+                        <td class="text-center">
+                            <i class="bi bi-funnel fs-4"></i>
+                        </td>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let order of filteredOrders()">
+                        <td>{{ order.orderNumber }}</td>
+                        <td>{{ order.operation }}</td>
+                        <td>{{ order.attention }}</td>
+                        <td>{{ order.orderDate |date:'MM/dd/yyyy'}}</td>
+                        <td>{{ order.orderType }}</td>
+                        <td>{{ order.riskLocation.addressLine1 }}</td>
+                        <td>{{ order.riskLocation.state }}</td>
+
+                        <td class="text-center">
+                            <i class="bi bi-pencil text-primary me-2" (click)="editOrder(order)"></i>
+                            <i class="bi bi-trash text-danger" (click)="deleteOrder(order)"></i>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </form>
+    </div>
+</div>

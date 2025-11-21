@@ -1,0 +1,277 @@
+<div class="container-fluid h-100 p-0">
+    <div class="container my-3 h-100 d-flex align-items-start">
+        <form [formGroup]="orderForm" (ngSubmit)="onSave()" class="card p-3 w-100">
+            <div class="row custon-gap gy-4 gx-5 ">
+                <div class="col-12 col-md-4 position-relative">
+                    <div class="input-group w-100">
+                        <input type="number" class="form-control form-control-lg shadow-none outline-0" placeholder="Order Number"
+                            formControlName="orderNumber"
+                            [ngClass]="{'is-invalid': orderForm.get('orderNumber')?.invalid && orderForm.get('orderNumber')?.touched}"
+                            maxlength="15" />
+                        <span class="input-group-text p-0" appRightBox [width]="'40px'"></span>
+                    </div>
+                    <span class="medium text-muted"
+                        style="position: absolute; right: -10px; top: 50%; transform: translateY(-50%);">
+                        {{ orderNumberLength }}/15
+                    </span>
+                </div>
+                <div class="col-12 col-md-4 position-relative">
+                    <div class="input-group input-group-lg w-100">
+                        <div class="form-floating flex-grow-1">
+                            <input type="text" id="operationField" class="form-control form-control-lg" placeholder=" "
+                                formControlName="operation"
+                                [ngClass]="{'is-invalid': orderForm.get('operation')?.invalid && orderForm.get('operation')?.touched}"
+                                aria-label="Operation" />
+                            <label for="operationField" class="medium">Operation</label>
+                        </div>
+                        <span class="input-group-text p-0 d-flex justify-content-center align-items-center" appRightBox
+                            [width]="'40px'" role="button" (click)="onSearchOperation()">
+                            <i class="ri-search-line" style="font-size: 20px;"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="input-group input-group-lg w-100">
+                        <!-- Floating wrapper -->
+                        <div class="form-floating flex-grow-1">
+                            <input #orderDateInput type="date" class="form-control form-control-lg" id="orderDateField"
+                                placeholder="Order Date"
+                                [ngClass]="{'is-invalid': orderForm.get('orderDate')?.invalid && orderForm.get('orderDate')?.touched}"
+                                formControlName="orderDate" aria-label="Order Date" />
+                            <label for="orderDateField" class="medium">Order Date</label>
+                        </div>
+                        <!-- Right icon -->
+                        <span class="input-group-text p-0 d-flex justify-content-center align-items-center" appRightBox
+                            [width]="'40px'" role="button" aria-label="Open date picker"
+                            (click)="openDatePicker(orderDateInput)">
+                            <i class="ri-calendar-line" style="font-size: 20px;"></i>
+                        </span>
+                    </div>
+                </div>
+                <!-- ROW 2 -->
+                <div class="col-4">
+                    <div class="input-group">
+                        <input class="form-control form-control-lg" placeholder="Bill To Contact"
+                            formControlName="billToContact" [ngClass]="{'is-invalid': orderForm.get('billToContact')?.invalid && orderForm.get('billToContact')?.touched}">
+                        <span class="input-group-text p-0 px-3 " type="button" appRightBox [width]="'40px'">
+                            <i class="ri-search-line" style="font-size: 20px;"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="input-group">
+                        <input class="form-control form-control-lg" placeholder="Attention" [ngClass]="{'is-invalid': orderForm.get('attention')?.invalid && orderForm.get('attention')?.touched}" formControlName="attention">
+                        <span class="input-group-text p-0 px-3" type="button" appRightBox [width]="'40px'">
+                            <i class="ri-search-line" style="font-size: 20px;"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="input-group">
+                        <input class="form-control form-control-lg" [ngClass]="{'is-invalid': orderForm.get('businessSource')?.invalid && orderForm.get('businessSource')?.touched}" placeholder="Business Source"
+                            formControlName="businessSource">
+                        <span class="input-group-text p-0" type="button" appRightBox [width]="'38px'"><i
+                                class="ri-search-line" style="font-size: 20px;"></i></span>
+                    </div>
+                </div>
+                <!-- ROW 3 -->
+                <div class="col-4">
+                    <div class="input-group input-group-lg" (click)="orderTypeSelect.click()">
+                        <div class="form-floating flex-grow-1">
+                            <select #orderTypeSelect class="form-select form-select-lg" id="orderTypeField"
+                                formControlName="orderType" [ngClass]="{'is-invalid': orderForm.get('orderType')?.invalid && orderForm.get('orderType')?.touched}" aria-label="Order Type">
+                                <option *ngFor="let ot of orderTypes" [value]="ot.label">
+                                    {{ ot.label }}
+                                </option>
+                            </select>
+                            <label for="orderTypeField" class="medium">Order Type</label>
+                        </div>
+                        <span class="input-group-text p-0 d-flex justify-content-center align-items-center" appRightBox
+                            [width]="'40px'">
+                            <i class="ri-arrow-down-s-line" style="font-size: 20px;"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="input-group input-group-lg">
+                        <!-- Left side: behaves like form-control-lg -->
+                        <div class="form-control form-control-lg d-flex align-items-center bg-white border-end-0">
+
+                            <div class="form-check form-switch m-0">
+                                <input class="form-check-input"  type="checkbox" formControlName="approvedAttorney"
+                                    style="width: 2.2rem; height: 1.1rem;">
+                            </div>
+                            <span class="ms-2 small text-muted">Approved Attorney</span>
+                        </div>
+                        <!-- Right box -->
+                        <span class="input-group-text p-0" appRightBox [width]="'40px'"></span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="input-group input-group-lg w-100">
+                        <!-- floating wrapper -->
+                        <div class="form-floating flex-grow-1">
+                            <input type="decimal" class="form-control form-control-sm text-end" [ngClass]="{'is-invalid': orderForm.get('amount')?.invalid && orderForm.get('amount')?.touched}" id="amountField"
+                                placeholder="Amount" formControlName="amount" (blur)="formatAmount()" />
+                            <label for="amountField" class="medium">Amount</label>
+                        </div>
+                        <!-- Right box -->
+                        <span class="input-group-text p-0" appRightBox [width]="'40px'"></span>
+                    </div>
+                </div>
+                <div class="col-4 ">
+                    <div class="input-group w-100">
+                        <input class="form-control form-control-lg" placeholder="RE1" formControlName="re1" />
+                        <span class="input-group-text p-0" appRightBox [width]="'40px'"></span>
+                    </div>
+                </div>
+                <div class="col-4 ">
+                    <div class="input-group w-100">
+                        <input class="form-control form-control-lg" placeholder="RE2" formControlName="re2" />
+                        <span class="input-group-text p-0" appRightBox [width]="'40px'"></span>
+                    </div>
+                </div>
+                <!-- Divider -->
+                <div class="col-12">
+                    <h6 class="mb-2 fw-normal" style="font-size:0.95rem;">Risk Location</h6>
+                    <hr class="my-2" />
+
+                </div>
+                <!-- Risk Location Header -->
+            </div>
+            <!-- Risk Location Group -->
+            <br />
+            <div formGroupName="riskLocation">
+                <div class="row gy-4 gx-5">
+                    <!-- State -->
+                    <div class="col-4">
+                        <div class="input-group input-group-lg">
+                            <div class="form-floating flex-grow-1">
+                                <select #stateSelect class="form-select form-select-lg" id="stateSelectField"
+                                    formControlName="state" aria-label="State">
+                                    <option *ngFor="let s of states" [value]="s.label">
+                                        {{ s.label }}
+                                    </option>
+                                </select>
+                                <label for="stateSelectField" class="medium">State</label>
+                            </div>
+                            <span class="input-group-text p-0 d-flex justify-content-center align-items-center"
+                                appRightBox [width]="'40px'" type="button" (click)="openSelect(stateSelect)">
+                                <i class="ri-arrow-down-s-line" style="font-size: 1.05rem;"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Address Line 1 -->
+                    <div class="col-md-4">
+                        <div class="input-group input-group-lg">
+                            <input class="form-control" formControlName="addressLine1" placeholder="AddressLine1">
+                            <span class="input-group-text" appRightBox [width]="'40px'"></span>
+                        </div>
+                    </div>
+                    <!-- Address Line 2 -->
+                    <div class="col-md-4">
+                        <div class="input-group input-group-lg">
+                            <input class="form-control" formControlName="addressLine2" placeholder="AddressLine2">
+                            <span class="input-group-text" appRightBox [width]="'40px'"></span>
+                        </div>
+                    </div>
+                    <!-- County/City Box -->
+                    <div class="col-md-4">
+                        <div class="border rounded p-0">
+
+                            <!-- Header -->
+
+                            <div class="d-flex justify-content-center align-items-center w-100" appRightBox
+                                [width]="'100px'" style="height: 50px;">
+                                <span class="medium text-muted me-2">County / City</span>
+                                <i class="ri-search-line" style="font-size: 20px;"></i>
+                            </div>
+
+
+                            <hr class="my-0" />
+
+                            <!-- Two Inputs -->
+                            <div class="row g-2 p-3">
+
+                                <!-- County Code -->
+                                <div class="col-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control form-control-sm"
+                                            formControlName="countyCode" id="countyCode">
+                                        <label for="countyCode" class="medium">County Code</label>
+                                    </div>
+                                </div>
+
+                                <!-- City Code -->
+                                <div class="col-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control form-control-sm"
+                                            formControlName="cityCode" id="cityCode">
+                                        <label for="cityCode" class="medium">City Code</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address Line 3 -->
+                    <div class="col-md-4 d-flex flex-column">
+                        <div class="mb-3">
+                            <div class="input-group input-group-lg" style="width:90%">
+                                <input class="form-control" formControlName="addressLine3" placeholder="AddressLine3">
+                                <span class="input-group-text p-0" appRightBox [width]="'40px'"></span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="input-group input-group-lg" style="width:90%">
+                                <input class="form-control" placeholder="Parcel" formControlName="parcel">
+                                <span class="input-group-text p-0" appRightBox [width]="'40px'"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- City -->
+                    <div class="col-md-2">
+                        <input class="form-control form-control-lg" placeholder="City" formControlName="city">
+                    </div>
+                    <!-- Zip -->
+                    <div class="col-md-2">
+                        <input class="form-control form-control-lg" placeholder="Zip" formControlName="zip">
+                    </div>
+                    <div class="col-md-4">
+                        <div class="input-group input-group-lg" (click)="PropertyType.click()">
+                            <div class="form-floating flex-grow-1">
+                                <select #PropertyType class="form-select form-select-lg" id="PropertyTypeField"
+                                    formControlName="propertyType" aria-label="Property Type">
+                                    <option *ngFor="let pt of propertyTypes" [value]="pt.label">
+                                        {{ pt.label }}
+                                    </option>
+                                </select>
+                                <label for="PropertyTypeField" class="medium">Property Type</label>
+                            </div>
+                            <span class="input-group-text p-0 d-flex justify-content-center align-items-center"
+                                appRightBox [width]="'40px'">
+                                <i class="ri-arrow-down-s-line" style="font-size: 20px;"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Brief Legal -->
+                    <div class="col-8">
+                        <textarea class="form-control form-control-lg" rows="4" placeholder="Brief Legal"
+                            formControlName="briefLegal"></textarea>
+                        <div class="text-end small text-muted">{{ briefLen }}/3000</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Buttons -->
+            <form [formGroup]="orderForm" (ngSubmit)="onSave()">
+  <!-- form fields -->
+  <div class="col-12 d-flex justify-content-center gap-3 mt-2">
+    <button type="submit" class="btn btn-primary px-4">Save</button>
+    <button type="button" class="btn btn-outline-secondary px-4" (click)="onCancel()">Cancel</button>
+  </div>
+</form>
+        </form>
+    </div>
+</div>

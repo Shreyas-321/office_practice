@@ -1,0 +1,37 @@
+.form-control:focus,
+.form-select:focus {
+  border-color: #ced4da !important; /* normal gray border */
+  box-shadow: none !important;      /* remove blue glow */
+  outline: none !important;         /* remove outline */
+}
+.floating-fixed { position: relative; }
+.floating-fixed .fl-label {
+  position: absolute;
+  top: -9px;            /* sits above the input */
+  left: 8px;
+  background: #fff;     /* same background as form */
+  padding: 0 6px;
+  font-size: 0.75rem;
+  color: #6c757d;
+  z-index: 5;
+  pointer-events: none;
+}
+.form-select {
+  appearance: none;          /* Standard */
+  -webkit-appearance: none;  /* Safari */
+  -moz-appearance: none;     /* Firefox */
+  background-image: none;    /* Remove default arrow image */
+  padding-right: 0%;     /* Space for custom icon */
+}
+/* Hide default date picker icon for all browsers */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;       /* Make it invisible */
+  position: absolute;
+  right: 0;
+  width: 0;
+}
+
+input[type="date"] {
+  background: transparent; /* Remove default background */
+  padding-right: 2.5rem;   /* Space for custom icon */
+}

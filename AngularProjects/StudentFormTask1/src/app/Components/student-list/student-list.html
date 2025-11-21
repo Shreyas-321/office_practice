@@ -1,0 +1,35 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Student List</h2>
+
+  <form [formGroup]="searchForm" class="mb-3">
+    <input type="text" class="form-control" formControlName="searchTerm" placeholder="Search by USN" />
+  </form>
+
+  <table class="table table-bordered">
+    <thead class="thead-dark">
+      <tr>
+        <th>USN</th>
+        <th>Name</th>
+        <th>Branch</th>
+        <th>Phone Number</th>
+        <th>Email</th>
+        <th>CGPA</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of filteredStudents">
+        <td [ngStyle]="{'color':'red'}">{{ student.usn }}</td>
+        <td>{{ student.name | uppercase }}</td>
+        <td>{{ student.branch }}</td>
+        <td>{{ student.phonenumber }}</td>
+        <td>{{ student.email }}</td>
+        <td [ngClass]="{'blue':true}">{{ student.cgpa }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm mx-2" (click)="deleteStudent(student.usn)">Delete</button>
+          <a [routerLink]="['/student/form', student.usn]" class="btn btn-warning btn-sm mx-2">Edit</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

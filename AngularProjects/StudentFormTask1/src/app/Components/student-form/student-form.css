@@ -1,0 +1,9 @@
+/* make width applied with a transition to simulate rendering/layout timing */
+.test-input {
+  width: 320px;            /* final width */
+  transition: width 800ms; /* delayed visual layout application */
+  padding: 8px 12px;
+  box-sizing: border-box;
+  display: block;
+  margin-bottom: 12px;
+}
